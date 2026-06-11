@@ -1,4 +1,4 @@
-// 這裡放妳所有的穿戴甲款式
+
 const nailProducts = [
   {
     id: 1,
