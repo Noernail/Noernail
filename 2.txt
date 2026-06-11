@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salon de Nails | 穿戴甲線上線上選購</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        :root {
+            --primary-color: #f7d6d0;
+            --accent-color: #ba7a70;
+            --text-color: #4a4a4a;
+            --bg-color: #faf6f5;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Helvetica Neue', Arial, sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-color); padding-bottom: 60px; }
+        header { background: white; text-align: center; padding: 30px 10px; border-bottom: 1px solid #eee; }
+        header h1 { font-size: 24px; color: var(--accent-color); letter-spacing: 2px; }
+        header p { font-size: 13px; color: #999; margin-top: 5px; }
+        
+        .container { max-width: 600px; margin: 0 auto; padding: 15px; }
+        .product-card { background: white; border-radius: 16px; margin-bottom: 25px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        
+        /* 輪播圖與影片樣式 */
+        .media-container { position: relative; width: 100%; aspect-ratio: 1/1; background: #f0f0f0; }
+        .swiper { width: 100%; height: 100%; }
+        .swiper-slide img { width: 100%; height: 100%; object-fit: cover; }
+        .video-box { width: 100%; height: 100%; object-fit: cover; }
+        .badge { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.6); color: white; padding: 4px 10px; border-radius: 20px; font-size: 11px; z-index: 10; }
+
+        .product-info { padding: 20px; }
+        .product-title { font-size: 18px; font-weight: bold; color: #333; }
+        .product-price { font-size: 18px; color: var(--accent-color); font-weight: bold; margin: 8px 0; }
+        .product-desc { font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 15px; }
+        
+        /* 按鈕樣式 */
+        .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .btn { display: flex; align-items: center; justify-content: center; padding: 12px; border-radius: 8px; font-size: 14px; text-decoration: none; font-weight: bold; transition: 0.2s; }
+        .btn-line { background-color: #06C755; color: white; }
+        .btn-ig { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: white; }
+        .btn:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 id="shop-name">My Nails ✨</h1>
+        <p>專屬妳的指尖訂製美學 ｜ 點擊按鈕直接下單</p>
+    </header>
+
+    <div class="container" id="product-list">
+        </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="products.js"></script>
+    <script>
+        const listContainer = document.getElementById('product-list');
+
+        nailProducts.forEach(product => {
+            // 建立卡片
+            const card = document.createElement('div');
+            card.className = 'product-card';
+
+            // 判斷要放影片還是照片輪播
+            let mediaHtml = '';
+            if (product.video) {
+                mediaHtml = `
+                    <div class="media-container">
+                        <span class="badge">🎬 影片展示</span>
+                        <video class="video-box" controls autoplay loop muted playsinline>
+                            <source src="${product.video}" type="video/mp4">
+                        </video>
+                    </div>`;
+            } else {
+                let slides = product.images.map(img => `<div class="swiper-slide"><img src="${img}" alt=""></div>`).join('');
+                mediaHtml = `
+                    <div class="media-container">
+                        <div class="swiper swiper-${product.id}">
+                            <div class="swiper-wrapper">${slides}</div>
+                            <div class="swiper-pagination"></div>
+                        </div>
+                    </div>`;
+            }
+
+            // 組合完整卡片 HTML
+            card.innerHTML = `
+                ${mediaHtml}
+                <div class="product-info">
+                    <div class="product-title">${product.title}</div>
+                    <div class="product-price">${product.price}</div>
+                    <div class="product-desc">${product.description}</div>
+                    <div class="btn-group">
+                        <a href="${contactLinks.line}" target="_blank" class="btn btn-line">LINE 私訊下單</a>
+                        <a href="${contactLinks.instagram}" target="_blank" class="btn btn-ig">IG 詢問款式</a>
+                    </div>
+                </div>
+            `;
+            listContainer.appendChild(card);
+
+            // 如果是輪播圖，初始化 Swiper
+            if (!product.video && product.images.length > 1) {
+                new Swiper(`.swiper-${product.id}`, {
+                    loop: true,
+                    pagination: { el: '.swiper-pagination', clickable: true },
+                });
+            }
+        });
+    </script>
+</body>
+</html>
